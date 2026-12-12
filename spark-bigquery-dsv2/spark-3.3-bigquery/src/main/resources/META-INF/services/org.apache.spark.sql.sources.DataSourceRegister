@@ -1,1 +1,3 @@
-com.google.cloud.spark.bigquery.v2.Spark33BigQueryTableProvider
+com.google.cloud.spark.bigquery.v2.Spark33DualModeBigQueryProvider
+com.google.cloud.spark.bigquery.BigQueryDataSourceV1
+com.google.cloud.spark.bigquery.v2.BigQueryDataSourceV2

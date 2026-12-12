@@ -174,6 +174,10 @@
         <activeByDefault>false</activeByDefault>
       </activation>
       <modules>
+        <module>spark-bigquery-dsv1/spark-bigquery-dsv1-parent</module>
+        <module>spark-bigquery-dsv1/spark-bigquery-dsv1-spark2-support</module>
+        <module>spark-bigquery-dsv1/spark-bigquery-dsv1-spark3-support</module>
+        <module>spark-bigquery-dsv1/spark-bigquery_2.12</module>
         <module>spark-bigquery-dsv2/spark-bigquery-dsv2-common</module>
         <module>spark-bigquery-dsv2/spark-bigquery-dsv2-parent</module>
         <module>spark-bigquery-dsv2/spark-3.1-bigquery-lib</module>

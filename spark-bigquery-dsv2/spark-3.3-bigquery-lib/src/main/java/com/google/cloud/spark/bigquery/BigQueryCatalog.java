@@ -27,8 +27,6 @@ import com.google.cloud.bigquery.TableInfo;
 import com.google.cloud.bigquery.connector.common.BigQueryClient;
 import com.google.cloud.bigquery.connector.common.BigQueryConnectorException;
 import com.google.cloud.spark.bigquery.v2.BigQueryIdentifier;
-import com.google.cloud.spark.bigquery.v2.Spark35BigQueryTable;
-import com.google.cloud.spark.bigquery.v2.Spark3Util;
 import com.google.common.base.Preconditions;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
@@ -159,8 +157,8 @@ public class BigQueryCatalog implements TableCatalog, SupportsNamespaces {
           identifier.toString(),
           () ->
               // TODO: reuse injector
-              Spark3Util.createBigQueryTableInstance(
-                  Spark35BigQueryTable::new, null, toLoadProperties(identifier)));
+              tableProvider.getTable(
+                  /* schema */ null, new Transform[0], toLoadProperties(identifier)));
     } catch (ExecutionException e) {
       throw new BigQueryConnectorException("Problem loading table " + identifier, e);
     }
@@ -225,9 +223,7 @@ public class BigQueryCatalog implements TableCatalog, SupportsNamespaces {
       try {
         return identifierToTableCache.get(
             identifier.toString(),
-            () ->
-                Spark3Util.createBigQueryTableInstance(
-                    Spark35BigQueryTable::new, /* schema */ null, properties));
+            () -> tableProvider.getTable(/* schema */ null, transforms, properties));
       } catch (ExecutionException e) {
         throw new BigQueryConnectorException("Error creating table " + identifier, e);
       }

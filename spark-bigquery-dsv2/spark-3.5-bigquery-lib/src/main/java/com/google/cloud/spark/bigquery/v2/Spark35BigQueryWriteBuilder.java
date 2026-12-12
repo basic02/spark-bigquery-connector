@@ -15,34 +15,19 @@
  */
 package com.google.cloud.spark.bigquery.v2;
 
-import com.google.cloud.spark.bigquery.write.CreatableRelationProviderHelper;
 import com.google.inject.Injector;
 import org.apache.spark.sql.SaveMode;
 import org.apache.spark.sql.connector.write.LogicalWriteInfo;
-import org.apache.spark.sql.connector.write.V1Write;
-import org.apache.spark.sql.connector.write.Write;
-import org.apache.spark.sql.connector.write.streaming.StreamingWrite;
-import org.apache.spark.sql.sources.InsertableRelation;
+import org.apache.spark.sql.connector.write.WriteBuilder;
 
-public class Spark35BigQueryWriteBuilder extends BigQueryWriteBuilder implements Write, V1Write {
+public class Spark35BigQueryWriteBuilder extends Spark33BigQueryWriteBuilder {
 
   public Spark35BigQueryWriteBuilder(Injector injector, LogicalWriteInfo info, SaveMode mode) {
     super(injector, info, mode);
   }
 
   @Override
-  public Write build() {
-    return this;
-  }
-
-  @Override
-  public InsertableRelation toInsertableRelation() {
-    return new CreatableRelationProviderHelper()
-        .createBigQueryInsertableRelationFromInjector(info.schema(), mode, injector);
-  }
-
-  @Override
-  public StreamingWrite toStreaming() {
-    return super.buildForStreaming();
+  public WriteBuilder truncate() {
+    return new Spark35BigQueryWriteBuilder(injector, info, SaveMode.Overwrite);
   }
 }
